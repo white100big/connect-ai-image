@@ -210,6 +210,12 @@ await t('every command we print can be typed: GitHub, open to npm 12, never the 
     assert.ok(!/npx (connect-ai-image|\$\{KIT_NAME\}|github:)/.test(fs.readFileSync(path.join(kit, f), 'utf8')), f);
 });
 
+await t('Windows: PATH is searched for eldo.exe / eldo.cmd, a .cmd path with a space is quoted', async () => {
+  const {windowsFind} = await import('../lib/browser.mjs');
+  const dir = 'C:\\Users\\홍 길동\\AppData\\Roaming\\npm';
+  const have = new Set([`${dir}\\eldo`, `${dir}\\eldo.cmd`]);
+  assert.deepEqual(windowsFind('eldo', {Path: `C:\\Windows;${dir}`}, (p) => have.has(p)), {file: `"${dir}\\eldo.cmd"`, args: [], shell: true, path: `${dir}\\eldo.cmd`});
+});
 
 
 fs.rmSync(tmp, {recursive: true, force: true});
