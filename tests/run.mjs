@@ -217,6 +217,13 @@ await t('Windows: PATH is searched for eldo.exe / eldo.cmd, a .cmd path with a s
   assert.deepEqual(windowsFind('eldo', {Path: `C:\\Windows;${dir}`}, (p) => have.has(p)), {file: `"${dir}\\eldo.cmd"`, args: [], shell: true, path: `${dir}\\eldo.cmd`});
 });
 
+await t('AI Image Studio: another website open in your browser cannot make it draw', async () => {
+  const {serve} = await import('../lib/serve.mjs');
+  const server = await serve({port: 0, outRoot: path.join(tmp, 'service'), log: () => {}});
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const post = (origin) => fetch(url + '/api/draw', {method: 'POST', headers: {'content-type': 'text/plain', ...(origin ? {origin} : {})}, body: JSON.stringify({prompt: 'a cup', style: 'no-such-style'})}).then((r) => r.status);
+  try { assert.equal(await post('https://evil.example'), 403); assert.equal(await post(url), 400); assert.equal(await post(), 400); } finally { server.close(); server.closeAllConnections(); }
+});
 
 fs.rmSync(tmp, {recursive: true, force: true});
 console.log(`\n  ${n - bad} of ${n} passed\n`);
