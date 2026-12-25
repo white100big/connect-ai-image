@@ -225,6 +225,28 @@ await t('AI Image Studio: another website open in your browser cannot make it dr
   try { assert.equal(await post('https://evil.example'), 403); assert.equal(await post(url), 400); assert.equal(await post(), 400); } finally { server.close(); server.closeAllConnections(); }
 });
 
+await t('AI Image Studio: a website that points its own name at 127.0.0.1 gets nothing; localhost and an address you opened with --host still work', async () => {
+  const {serve} = await import('../lib/serve.mjs');
+  const http = await import('node:http');
+  const start = (opts) => serve({port: 0, outRoot: path.join(tmp, 'service'), log: () => {}, ...opts});
+  const ask = (server, host, {method = 'POST', url = '/api/draw', origin = `http://${host}`} = {}) => new Promise((ok, no) => {
+    const q = http.request({port: server.address().port, host: '127.0.0.1', method, path: url, headers: {host, origin, 'content-type': 'text/plain'}}, (r) => { r.resume(); ok(r.statusCode); });
+    q.on('error', no); q.end(method === 'POST' ? JSON.stringify({prompt: 'a cup', style: 'no-such-style'}) : undefined);
+  });
+  const own = await start({}), lan = await start({host: '0.0.0.0'});
+  const close = (s) => { s.close(); s.closeAllConnections(); };
+  const at = (name, s) => `${name}:${s.address().port}`;
+  try {
+    assert.equal(await ask(own, at('evil.example', own)), 403);
+    assert.equal(await ask(own, at('evil.example', own), {method: 'GET', url: '/out/x.png'}), 403); // your pictures are not readable either
+    assert.equal(await ask(own, at('localhost.evil.example', own)), 403);
+    for (const h of ['127.0.0.1', 'localhost', '[::1]']) assert.equal(await ask(own, at(h, own)), 400, h);
+    assert.equal(await ask(lan, at('evil.example', lan)), 403);
+    assert.equal(await ask(lan, at('192.168.0.7', lan)), 400); // another computer on the network you opened it to
+    assert.equal(await ask(lan, at(os.hostname(), lan)), 400);
+  } finally { [own, lan].forEach(close); }
+});
+
 fs.rmSync(tmp, {recursive: true, force: true});
 console.log(`\n  ${n - bad} of ${n} passed\n`);
 process.exit(bad ? 1 : 0);
