@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {KIT, KIT_NAME, VERSION} from '../lib/name.mjs';
+import {KIT, KIT_NAME, VERSION, RUN} from '../lib/name.mjs';
 import {banner, gold, dimmed} from '../lib/banner.mjs';
 
 process.removeAllListeners('warning');
@@ -33,26 +33,28 @@ function openFile(f) {
 const today = () => new Date().toLocaleDateString('sv-SE');
 
 const HELP = `
-  npx ${KIT_NAME} doctor [--comfy-url URL] [--bench]   what is ready: ComfyUI, the model files and their licence, your agents
-  npx ${KIT_NAME} demo                                 the whole flow on pictures we drew earlier (no model needed, says so)
-  npx ${KIT_NAME} draw "what to draw" --for naver_blog,threads,instagram_feed [--style connect-ai-lab] [--n 2] [--text "your words"]
-  npx ${KIT_NAME} series items.txt --style gold-hour-cafe --for instagram_feed,threads [--anchor]
+  ${KIT_NAME} below means: ${RUN}
+
+  ${KIT_NAME} doctor [--comfy-url URL] [--bench]   what is ready: ComfyUI, the model files and their licence, your agents
+  ${KIT_NAME} demo                                 the whole flow on pictures we drew earlier (no model needed, says so)
+  ${KIT_NAME} draw "what to draw" --for naver_blog,threads,instagram_feed [--style connect-ai-lab] [--n 2] [--text "your words"]
+  ${KIT_NAME} series items.txt --style gold-hour-cafe --for instagram_feed,threads [--anchor]
                                              one style sheet -> many pictures that look like one set
-  npx ${KIT_NAME} character barista.json --scenes "opening the cafe; pouring latte art" --for instagram_feed
+  ${KIT_NAME} character barista.json --scenes "opening the cafe; pouring latte art" --for instagram_feed
                                              a made-up character: a reference sheet first, then every scene from it
-  npx ${KIT_NAME} restyle photo.jpg --style paper-cut                  your picture in another look, same layout
-  npx ${KIT_NAME} resize photo.jpg --for shorts,x [--extend | --contain] other sizes: crop (code, no AI), or --extend: AI redraws the same scene in the new shape (close, not pixel-exact)
-  npx ${KIT_NAME} check <run folder or pictures> [--for youtube_thumb]  size, empty/black/broken, near-duplicates
-  npx ${KIT_NAME} models [search words]             your computer, 3 recommended models, live Hugging Face list with licences
-  npx ${KIT_NAME} models get <id> --comfy-dir <ComfyUI folder> [--yes]   show sizes and source; downloads only with --yes
-  npx ${KIT_NAME} workflow [--model flux2|zimage|sdxl] [--test]  build the ComfyUI workflow, check it on your ComfyUI, save the JSON
-  npx ${KIT_NAME} writer <connect-ai-writer run> [--sections] [--draw]   pictures for a writer post: plan, then draw and place
-  npx ${KIT_NAME} hook --out {out} --w {w} --h {h}      for connect-ai-writer imageHook: prompt on stdin, one PNG out
-  npx ${KIT_NAME} serve [--port 8787]                  AI Image Studio: a small local web service (one page, one endpoint)
-  npx ${KIT_NAME} sheet <run folder>                   make the contact sheet again
-  npx ${KIT_NAME} guard "a prompt"                     what the guard would stop, without drawing
-  npx ${KIT_NAME} platforms | styles                   the sizes and the style sheets
-  npx ${KIT_NAME} install-skill [--agent claude|codex|antigravity|cursor] [--dry-run]   teach your agent (uninstall-skill to remove)
+  ${KIT_NAME} restyle photo.jpg --style paper-cut                  your picture in another look, same layout
+  ${KIT_NAME} resize photo.jpg --for shorts,x [--extend | --contain] other sizes: crop (code, no AI), or --extend: AI redraws the same scene in the new shape (close, not pixel-exact)
+  ${KIT_NAME} check <run folder or pictures> [--for youtube_thumb]  size, empty/black/broken, near-duplicates
+  ${KIT_NAME} models [search words]             your computer, 3 recommended models, live Hugging Face list with licences
+  ${KIT_NAME} models get <id> --comfy-dir <ComfyUI folder> [--yes]   show sizes and source; downloads only with --yes
+  ${KIT_NAME} workflow [--model flux2|zimage|sdxl] [--test]  build the ComfyUI workflow, check it on your ComfyUI, save the JSON
+  ${KIT_NAME} writer <connect-ai-writer run> [--sections] [--draw]   pictures for a writer post: plan, then draw and place
+  ${KIT_NAME} hook --out {out} --w {w} --h {h}      for connect-ai-writer imageHook: prompt on stdin, one PNG out
+  ${KIT_NAME} serve [--port 8787]                  AI Image Studio: a small local web service (one page, one endpoint)
+  ${KIT_NAME} sheet <run folder>                   make the contact sheet again
+  ${KIT_NAME} guard "a prompt"                     what the guard would stop, without drawing
+  ${KIT_NAME} platforms | styles                   the sizes and the style sheets
+  ${KIT_NAME} install-skill [--agent claude|codex|antigravity|cursor] [--dry-run]   teach your agent (uninstall-skill to remove)
 
   --engine comfy   (default) your ComfyUI + FLUX.2 [klein] 4B, 0 won. --comfy-url http://127.0.0.1:8188 (or env COMFY_URL)
   --engine agent   your coding agent draws with its own image tool: run once, the agent draws _agent/jobs.json, run again
@@ -83,7 +85,7 @@ async function getModel(H, comfy) {
     log(`     ${have ? 'have' : 'get '}  ${f.dir}/${f.file}  ${(f.bytes / 1e9).toFixed(2)} GB`);
   }
   log(`  to download: ${(total / 1e9).toFixed(2)} GB`);
-  if (!total) return log('  Everything is there. Restart ComfyUI if it was running, then: npx connect-ai-image doctor');
+  if (!total) return log('  Everything is there. Restart ComfyUI if it was running, then: npx --allow-git=root github:wonseokjung/connect-ai-image doctor');
   if (!flag('yes')) return log(dimmed('  Nothing downloaded. Add --yes to download these files.'));
   for (const f of c.files) {
     const dest = path.join(dir, 'models', f.dir, f.file);
@@ -99,7 +101,7 @@ async function getModel(H, comfy) {
     if (fs.statSync(part).size !== f.bytes) throw new Error(`${f.file}: size does not match, kept as ${path.basename(part)}`);
     fs.renameSync(part, dest);
   }
-  log('  Done. Restart ComfyUI, then: npx connect-ai-image doctor --bench');
+  log('  Done. Restart ComfyUI, then: npx --allow-git=root github:wonseokjung/connect-ai-image doctor --bench');
 }
 
 async function main() {
@@ -156,22 +158,22 @@ async function main() {
     }
     case 'draw': {
       const subject = pos.slice(1).join(' ');
-      if (!subject) throw new Error('Say what to draw: npx connect-ai-image draw "a cup of coffee on a wooden table" --for threads');
+      if (!subject) throw new Error('Say what to draw: npx --allow-git=root github:wonseokjung/connect-ai-image draw "a cup of coffee on a wooden table" --for threads');
       hello();
       const style = loadStyle(opt('style'));
       return finish(await J.draw({subject, platforms: pick(platforms, opt('for')), style, text: opt('text', ''), n: Number(opt('n', '1')), id: opt('id'), outDir: outFor(opt('title') || subject), title: opt('title'), ...common()}));
     }
     case 'series': {
       const items = pos[1];
-      if (!items) throw new Error('Give a list: npx connect-ai-image series items.txt --style gold-hour-cafe (one line per picture: "id | what to draw")');
+      if (!items) throw new Error('Give a list: npx --allow-git=root github:wonseokjung/connect-ai-image series items.txt --style gold-hour-cafe (one line per picture: "id | what to draw")');
       hello();
       const style = loadStyle(opt('style'));
-      if (!style) throw new Error('series needs --style (one style sheet for the whole set). See: npx connect-ai-image styles');
+      if (!style) throw new Error('series needs --style (one style sheet for the whole set). See: npx --allow-git=root github:wonseokjung/connect-ai-image styles');
       return finish(await J.series({items, platforms: pick(platforms, opt('for', 'instagram_feed')), style, anchor: flag('anchor'), outDir: outFor(opt('title') || `${style.name}-series`), title: opt('title'), ...common()}));
     }
     case 'character': {
       const file = pos[1];
-      if (!file) throw new Error('Give a character file: npx connect-ai-image character examples/characters/barista.json --scenes "..."');
+      if (!file) throw new Error('Give a character file: npx --allow-git=root github:wonseokjung/connect-ai-image character examples/characters/barista.json --scenes "..."');
       const scenes = (opt('scenes-file') ? fs.readFileSync(opt('scenes-file'), 'utf8').split(/\r?\n/) : String(opt('scenes', '')).split(';')).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'));
       if (!scenes.length) throw new Error('Give scenes: --scenes "opening the cafe; pouring latte art" (or --scenes-file scenes.txt, one per line)');
       hello();
@@ -180,13 +182,13 @@ async function main() {
     }
     case 'restyle': {
       const image = pos[1];
-      if (!image || !fs.existsSync(image)) throw new Error('Give your picture: npx connect-ai-image restyle photo.jpg --style paper-cut');
+      if (!image || !fs.existsSync(image)) throw new Error('Give your picture: npx --allow-git=root github:wonseokjung/connect-ai-image restyle photo.jpg --style paper-cut');
       hello();
       return finish(await J.restyle({image, platforms: opt('for') ? pick(platforms, opt('for')) : null, style: loadStyle(opt('style')), outDir: outFor(opt('title') || `restyle-${path.basename(image)}`), title: opt('title'), ...common()}));
     }
     case 'resize': {
       const image = pos[1];
-      if (!image || !fs.existsSync(image)) throw new Error('Give your picture: npx connect-ai-image resize photo.jpg --for shorts,x [--extend]');
+      if (!image || !fs.existsSync(image)) throw new Error('Give your picture: npx --allow-git=root github:wonseokjung/connect-ai-image resize photo.jpg --for shorts,x [--extend]');
       hello();
       return finish(await J.resize({image, platforms: pick(platforms, opt('for', 'threads,x,shorts')), extend: flag('extend'), contain: flag('contain'), outDir: outFor(opt('title') || `resize-${path.basename(image)}`), title: opt('title'), ...common()}));
     }
@@ -247,7 +249,7 @@ async function main() {
     }
     case 'writer': {
       const run = pos[1];
-      if (!run) throw new Error('Give a connect-ai-writer run folder: npx connect-ai-image writer out/2026-11-27_my-post [--sections] [--draw]');
+      if (!run) throw new Error('Give a connect-ai-writer run folder: npx --allow-git=root github:wonseokjung/connect-ai-image writer out/2026-11-27_my-post [--sections] [--draw]');
       const W = await import('../lib/writer.mjs');
       hello();
       if (!flag('draw')) {
@@ -280,7 +282,7 @@ async function main() {
       for (const [i, r] of H.recommend(m, {have}).entries()) {
         log(`  ${i + 1}. ${gold(r.name)}  ${r.license}${r.commercial ? ' (commercial OK)' : ''}  ·  ${r.ready ? 'already on your ComfyUI' : `${r.downloadGB} GB download`}  ·  ${r.speed}`);
         log(dimmed(`     ${r.reason}`));
-        if (!r.ready && r.files.length) log(dimmed(`     get it: npx ${KIT_NAME} models get ${r.id} --comfy-dir <your ComfyUI folder>`));
+        if (!r.ready && r.files.length) log(dimmed(`     get it: ${RUN} models get ${r.id} --comfy-dir <your ComfyUI folder>`));
       }
       log('');
       const live = await H.search({query: pos[1] || '', limit: 20});
@@ -331,7 +333,7 @@ async function main() {
       log('  ' + gold('No AI model ran in this demo.') + ' The pictures were drawn earlier with the comfy engine (FLUX.2 [klein] 4B) and are replayed here;');
       log('  each one says its engine, model and drawing time in report.md. Sizes, checks, the guard, the sheet and the hand-off ran now.');
       log(dimmed('  데모는 모델 없이 돌아요. 그림은 미리 comfy 엔진으로 그린 것이고, 어떤 엔진이 몇 초에 그렸는지 report.md 에 다 적혀 있어요.'));
-      log(dimmed(`  내 컴퓨터에서 직접 그리려면: npx ${KIT_NAME} doctor`));
+      log(dimmed(`  내 컴퓨터에서 직접 그리려면: ${RUN} doctor`));
       return;
     }
     case 'install-skill': {
@@ -348,7 +350,7 @@ async function main() {
       return;
     }
     default:
-      throw new Error(`unknown command "${cmd}". Try: npx ${KIT_NAME} help`);
+      throw new Error(`unknown command "${cmd}". Try: ${RUN} help`);
   }
 }
 

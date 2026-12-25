@@ -1,6 +1,6 @@
 # connect-ai-image guide
 
-Every command runs as `npx connect-ai-image <command>` (or `npx github:wonseokjung/connect-ai-image <command>` before npm). After `install-skill` your agent runs them for you.
+Every command runs as `npx --allow-git=root github:wonseokjung/connect-ai-image <command>`. After `install-skill` your agent runs them for you.
 
 ## Start
 | Command | What it does |

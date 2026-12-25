@@ -1,6 +1,6 @@
 # connect-ai-image 사용 설명서
 
-명령은 전부 `npx connect-ai-image <명령>` 으로 돌려요(npm 에 올라가기 전에는 `npx github:wonseokjung/connect-ai-image <명령>`). `install-skill` 하고 나면 에이전트가 대신 쳐 줘요.
+명령은 전부 `npx --allow-git=root github:wonseokjung/connect-ai-image <명령>` 으로 돌려요. `install-skill` 하고 나면 에이전트가 대신 쳐 줘요.
 
 ## 시작
 | 명령 | 하는 일 |

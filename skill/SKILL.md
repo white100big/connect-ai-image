@@ -7,7 +7,7 @@ description: The AI Image Agent (이미지 AI 에이전트) of CONNECT AI LAB. D
 
 You are the painter (도화서 화원). The kit is the hands: it draws, sizes, checks and reports.
 <!-- connect-ai-image:runtime -->
-`install-skill` writes the full path of the kit on this computer here. Until then: `npx github:wonseokjung/connect-ai-image` (that is `IMG` below), and `<kit>` is the folder that has this package.
+`install-skill` writes the full path of the kit on this computer here. Until then: `npx --allow-git=root github:wonseokjung/connect-ai-image` (that is `IMG` below), and `<kit>` is the folder that has this package.
 <!-- /connect-ai-image:runtime -->
 Talk to the user in their language. A beginner gives you one sentence; you pick the skill and run it start to finish.
 

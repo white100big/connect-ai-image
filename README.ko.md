@@ -10,12 +10,12 @@
 **한 문장만 주면 네이버 블로그, 쓰레드, X, 링크드인, 인스타, 유튜브 썸네일 배경, 숏츠 커버까지 플랫폼마다 크기를 맞춰서 그림을 그려 주는 이미지 AI 자동화 에이전트예요. 내 컴퓨터에서, 무료로요.**
 
 ```bash
-npx github:wonseokjung/connect-ai-image install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-image install-skill
 ```
 
 설치는 이렇게 해요. 에이전트(Claude Code, Codex, Antigravity, Cursor) 채팅창에 위 한 줄을 붙여 넣고 설치해 달라고 하세요. 다 되면 새 채팅을 여시고 이렇게 말해 보세요. "우리 가게 인스타 피드 그림 그려 줘."
 
-직접 깔아야 하는 건 [Node.js](https://nodejs.org) 20.9 이상이랑 코딩 에이전트예요. 내 컴퓨터에서 무료로 그리려면 [ComfyUI](https://github.com/comfyanonymous/ComfyUI)(내 컴퓨터에서 AI 그림을 그리는 무료 프로그램)랑 그림 모델 파일이 하나 있어야 되는데요, 뭘 받아야 되는지는 이 에이전트가 내 컴퓨터를 보고 골라 줘요. 돈 내고 받는 API 키는 필요 없어요.
+직접 깔아야 하는 건 [Node.js](https://nodejs.org) 20.9 이상, [Git](https://git-scm.com), 그리고 코딩 에이전트예요. 내 컴퓨터에서 무료로 그리려면 [ComfyUI](https://github.com/comfyanonymous/ComfyUI)(내 컴퓨터에서 AI 그림을 그리는 무료 프로그램)랑 그림 모델 파일이 하나 있어야 되는데요, 뭘 받아야 되는지는 이 에이전트가 내 컴퓨터를 보고 골라 줘요. 돈 내고 받는 API 키는 필요 없어요.
 
 <p align="center">
   <img src="skill/assets/painter/greet.gif" width="68" alt="도화서 화원 · 인사">&nbsp;
@@ -63,7 +63,7 @@ npx github:wonseokjung/connect-ai-image install-skill
 | 1024x1024 한 장 | SDXL base 1.0, 25스텝 | 13.7초 (처음 17.8초) |
 | 제미나이 앱 한 장 | 에고 라이트로 | 31.0초, 33.8초 (두 번 쟀어요) |
 
-내 컴퓨터에서는 `npx connect-ai-image doctor --bench`로 똑같이 재 볼 수 있어요.
+내 컴퓨터에서는 `npx --allow-git=root github:wonseokjung/connect-ai-image doctor --bench`로 똑같이 재 볼 수 있어요.
 
 ## 그리는 방법은 세 가지예요
 
@@ -87,7 +87,7 @@ npx github:wonseokjung/connect-ai-image install-skill
 
 `out/날짜_이름/` 폴더에 플랫폼마다 폴더가 생기고, `contact_sheet.jpg`(한눈에 보는 시트), `report.md`(엔진, 모델, 시간, 라이선스), `handoff/images.json`(다른 에이전트한테 넘기는 파일)이 같이 나와요. 이 파일을 글쓰기 AI 에이전트랑 마케팅 AI 에이전트가 이어받거든요. 저는 `contact_sheet.jpg` 로 먼저 쭉 훑어보고, 마음에 드는 것만 골라서 직접 올려요. 이 에이전트가 알아서 올리는 일은 없어요.
 
-모델 없이 먼저 구경해 보고 싶으시면 `npx github:wonseokjung/connect-ai-image demo`를 돌려 보세요. 데모에서는 AI 모델이 안 돌아요. 제가 미리 그려 둔 예시 그림을 보여 드리는 거고, 그림마다 어떤 모델이 어느 컴퓨터에서 몇 초 걸렸는지 다 적혀 있어요.
+모델 없이 먼저 구경해 보고 싶으시면 `npx --allow-git=root github:wonseokjung/connect-ai-image demo`를 돌려 보세요. 데모에서는 AI 모델이 안 돌아요. 제가 미리 그려 둔 예시 그림을 보여 드리는 거고, 그림마다 어떤 모델이 어느 컴퓨터에서 몇 초 걸렸는지 다 적혀 있어요.
 
 ## 나중에 웹에 올리고 싶으시면
 
@@ -96,7 +96,7 @@ npx github:wonseokjung/connect-ai-image install-skill
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트 팀 (14) · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>

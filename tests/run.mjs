@@ -203,6 +203,15 @@ await t('browser engine: ELDO makes a new space as the agent image with the plan
   assert.ok(calls.includes('handOff') && !calls.includes('type') && !calls.includes('finish'), calls.join(','));
 });
 
+await t('every command we print can be typed: GitHub, open to npm 12, never the npm name nobody published', () => {
+  const kit = path.resolve(HERE, '..');
+  const read = (d) => fs.readdirSync(path.join(kit, d), {recursive: true}).filter((f) => /\.(md|mjs)$/.test(f)).map((f) => path.join(d, f));
+  for (const f of ['README.md', 'README.ko.md', ...['bin', 'lib', 'skill', 'docs'].flatMap(read)]) if (fs.existsSync(path.join(kit, f)))
+    assert.ok(!/npx (connect-ai-image|\$\{KIT_NAME\}|github:)/.test(fs.readFileSync(path.join(kit, f), 'utf8')), f);
+});
+
+
+
 fs.rmSync(tmp, {recursive: true, force: true});
 console.log(`\n  ${n - bad} of ${n} passed\n`);
 process.exit(bad ? 1 : 0);

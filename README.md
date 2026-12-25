@@ -10,12 +10,12 @@
 **Give it one sentence, and it draws a picture sized for every platform: Naver blog, Threads, X, LinkedIn, Instagram, a YouTube thumbnail base and a Shorts cover. On your own computer, for free.**
 
 ```bash
-npx github:wonseokjung/connect-ai-image install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-image install-skill
 ```
 
 Paste that line into your agent's chat (Claude Code, Codex, Antigravity, Cursor) and ask it to install. Then open a new chat and say: "Draw an Instagram feed picture for my cafe."
 
-You need [Node.js](https://nodejs.org) 20.9 or newer and a coding agent. To draw for free on your own computer you also need [ComfyUI](https://github.com/comfyanonymous/ComfyUI) and one model, and this agent looks at your computer and tells you which one. No paid API key.
+You need [Node.js](https://nodejs.org) 20.9 or newer, [Git](https://git-scm.com) and a coding agent. To draw for free on your own computer you also need [ComfyUI](https://github.com/comfyanonymous/ComfyUI) and one model, and this agent looks at your computer and tells you which one. No paid API key.
 
 <p align="center">
   <img src="skill/assets/painter/greet.gif" width="68" alt="Court painter, greeting">&nbsp;
@@ -63,7 +63,7 @@ On my Macs (Apple M5 Max, 64 GB memory, ComfyUI 0.46), two machines with the sam
 | one 1024x1024 picture | SDXL base 1.0, 25 steps | 13.7 s (17.8 s first) |
 | one picture in the Gemini app | through Ego Lite | 31.0 s, 33.8 s (two runs) |
 
-Measure your own with `npx connect-ai-image doctor --bench`.
+Measure your own with `npx --allow-git=root github:wonseokjung/connect-ai-image doctor --bench`.
 
 ## Three ways to draw
 
@@ -87,7 +87,7 @@ The guard stops prompts that ask for these before anything is drawn. After drawi
 
 In `out/<date>_<name>/`: a folder per platform, `contact_sheet.jpg`, `report.md` (engine, model, seconds, licence), and `handoff/images.json`, which the AI Writing Agent and the AI Marketing Team pick up. You post after you have looked at the sheet. This agent never posts anything.
 
-Want to look first, with no model? `npx github:wonseokjung/connect-ai-image demo`. No AI model runs in the demo. It replays pictures drawn earlier, and each one says which model drew it, on which computer, in how many seconds.
+Want to look first, with no model? `npx --allow-git=root github:wonseokjung/connect-ai-image demo`. No AI model runs in the demo. It replays pictures drawn earlier, and each one says which model drew it, on which computer, in how many seconds.
 
 ## Putting the service online later
 
@@ -96,7 +96,7 @@ Want to look first, with no model? `npx github:wonseokjung/connect-ai-image demo
 <!-- team:start -->
 ## CONNECT AI LAB's AI Agent Team (14) · ELDO Browser
 
-I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`).
+I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>
